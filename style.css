@@ -1,0 +1,496 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:black;
+overflow:hidden;
+width:100%;
+min-height:100vh;
+}
+/* PAGE */
+
+.page1,
+.page2{
+position:relative;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* BACKGROUND LAYER */
+
+.page1::before,
+.page2::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background-size:cover;
+background-position:center center;
+background-repeat:no-repeat;
+
+z-index:-1;
+}
+
+/* PAGE 1 BACKGROUND */
+
+.page1::before{
+background:
+linear-gradient(
+rgba(0,0,0,0.35),
+rgba(0,0,0,0.55)
+),
+url("img/bg.png");
+}
+
+/* PAGE 2 BACKGROUND */
+
+.page2::before{
+background:
+linear-gradient(
+rgba(0,0,0,0.45),
+rgba(0,0,0,0.65)
+),
+url("img/bg.png");
+}
+
+/* BACKGROUND ZOOM */
+
+
+
+/* DARK EFFECT */
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.15);
+backdrop-filter:blur(2px);
+z-index:1;
+}
+
+/* CARD */
+
+.card{
+position:relative;
+z-index:5;
+
+width:90%;
+max-width:700px;
+
+padding:50px 30px;
+
+border-radius:35px;
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(16px);
+
+border:2px solid rgba(255,255,255,0.25);
+
+box-shadow:
+0 0 20px rgba(255,105,180,0.25),
+0 0 50px rgba(255,105,180,0.20),
+inset 0 0 15px rgba(255,255,255,0.08);
+
+text-align:center;
+
+animation:
+cardGlow 3s infinite alternate,
+fadeUp 1.5s ease;
+
+overflow:hidden;
+}
+
+/* TITLES */
+
+h1{
+font-size:65px;
+color:#ffb3ea;
+
+font-family:'Great Vibes',cursive;
+
+letter-spacing:3px;
+
+text-shadow:
+0 0 10px #ff4fc3,
+0 0 30px #ff4fc3,
+0 0 60px #ff4fc3;
+}
+
+p{
+margin-top:20px;
+font-size:24px;
+line-height:1.8;
+color:white;
+
+font-family:'Dancing Script',cursive;
+
+letter-spacing:1px;
+}
+
+/* BUTTON */
+
+button{
+margin-top:35px;
+
+padding:16px 45px;
+
+border:none;
+border-radius:50px;
+
+font-size:20px;
+font-weight:600;
+
+cursor:pointer;
+
+font-family:'Poppins',sans-serif;
+
+background:linear-gradient(
+45deg,
+#ff4fc3,
+#ff99dd
+);
+
+color:white;
+
+transition:0.3s;
+
+box-shadow:
+0 0 15px #ff4fc3,
+0 0 35px #ff4fc3;
+}
+
+/* BUTTON HOVER */
+
+button:hover{
+transform:scale(1.08);
+
+box-shadow:
+0 0 20px #ff4fc3,
+0 0 50px #ff4fc3;
+}
+
+/* QUESTION BUTTONS */
+
+.buttons{
+margin-top:50px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+gap:30px;
+
+position:relative;
+}
+
+/* YES */
+
+.yes-btn{
+background:#ff4fc3;
+z-index:10;
+}
+
+/* NO */
+
+.no-btn{
+background:white;
+color:#ff4fc3;
+z-index:20;
+}
+
+/* FINAL */
+
+.final{
+position:absolute;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%) scale(0);
+
+font-size:90px;
+font-weight:700;
+
+font-family:'Great Vibes',cursive;
+
+letter-spacing:5px;
+
+color:white;
+
+z-index:100;
+
+transition:1s;
+
+text-align:center;
+
+text-shadow:
+0 0 15px #ff4fc3,
+0 0 40px #ff4fc3,
+0 0 80px #ff4fc3;
+}
+
+.show{
+transform:translate(-50%,-50%) scale(1);
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:25px;
+pointer-events:none;
+animation:float 6s linear infinite;
+opacity:0.8;
+}
+
+/* SAKURA */
+
+.sakura{
+position:absolute;
+top:-50px;
+font-size:20px;
+pointer-events:none;
+animation:sakuraFall linear infinite;
+opacity:0.8;
+}
+
+/* HEART ANIMATION */
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* SAKURA ANIMATION */
+
+@keyframes sakuraFall{
+
+0%{
+transform:translateY(-10vh) translateX(0);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) translateX(100px);
+opacity:0;
+}
+
+}
+
+/* GLOW */
+
+@keyframes cardGlow{
+
+from{
+box-shadow:0 0 25px rgba(255,105,180,0.2);
+}
+
+to{
+box-shadow:0 0 70px rgba(255,105,180,0.5);
+}
+
+}
+
+/* FADE */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* LOVE TITLE */
+
+.love-title{
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.05);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* VIDEO */
+
+.love-video{
+position:absolute;
+
+width:100%;
+height:100%;
+
+top:0;
+left:0;
+
+object-fit:cover;
+
+z-index:90;
+
+opacity:0;
+
+transition:1s;
+}
+
+.show-video{
+opacity:1;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+h1{
+font-size:42px;
+}
+
+.final{
+font-size:55px;
+}
+
+button{
+font-size:18px;
+padding:15px 35px;
+}
+
+p{
+font-size:18px;
+}
+
+.card{
+padding:35px 25px;
+}
+
+}
+
+/* VIDEO PAGE */
+
+.video-page{
+width:100%;
+height:100vh;
+overflow:hidden;
+background:black;
+position:relative;
+}
+
+/* FULL SCREEN VIDEO */
+
+.video-player{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* OPTIONAL TEXT */
+
+.video-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+z-index:10;
+
+font-size:60px;
+font-weight:bold;
+
+font-family:'Great Vibes',cursive;
+
+letter-spacing:4px;
+
+color:white;
+
+text-shadow:
+0 0 10px #ff4fc3,
+0 0 30px #ff4fc3,
+0 0 60px #ff4fc3;
+}
+.card::before{
+content:"";
+position:absolute;
+
+top:-50%;
+left:-50%;
+
+width:200%;
+height:200%;
+
+background:linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,0.15),
+transparent
+);
+
+transform:rotate(25deg);
+
+animation:shine 6s linear infinite;
+
+pointer-events:none;
+}
+
+@keyframes shine{
+
+0%{
+transform:
+translateX(-100%)
+rotate(25deg);
+}
+
+100%{
+transform:
+translateX(100%)
+rotate(25deg);
+}
+
+}
